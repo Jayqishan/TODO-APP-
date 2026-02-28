@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TODO — Get Things Done</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="app-wrapper">
+
+    <header class="header">
+      <div class="logo">
+        <span class="logo-mark">●</span>
+        <span class="logo-text">TODO</span>
+      </div>
+      <div class="header-meta">
+        <span id="taskCount" class="task-count">— tasks</span>
+        <div id="statusDot" class="status-indicator" title="Connecting…"></div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 class="hero-title">Your tasks,<br /><em>beautifully</em> done.</h1>
+      <p class="hero-sub">Add, edit, and track everything that matters — without the noise.</p>
+    </section>
+
+    <div class="form-card" id="formCard">
+      <div class="form-header">
+        <span id="formLabel" class="form-label">New Task</span>
+        <button id="cancelEditBtn" class="cancel-btn hidden" onclick="cancelEdit()">✕ Cancel</button>
+      </div>
+      <div class="form-body">
+        <input type="text" id="titleInput" class="field" placeholder="Task title…" maxlength="50" />
+        <textarea id="descInput" class="field field-textarea" placeholder="Short description…" maxlength="50" rows="2"></textarea>
+        <button id="submitBtn" class="btn-primary" onclick="handleSubmit()">
+          <span id="submitText">Add Task</span>
+          <span id="submitSpinner" class="spinner hidden"></span>
+        </button>
+      </div>
+      <div id="formError" class="form-error hidden"></div>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+      <button class="filter-btn" onclick="setFilter('recent', this)">Recent</button>
+      <button class="filter-btn" onclick="setFilter('updated', this)">Updated</button>
+    </div>
+
+    <div id="todoContainer" class="todo-container">
+      <div id="loadingState" class="state-msg">
+        <div class="loader"></div>
+        <p>Loading your tasks…</p>
+      </div>
+      <div id="emptyState" class="state-msg hidden">
+        <div class="empty-icon">◎</div>
+        <p>No tasks yet. Add one above!</p>
+      </div>
+      <div id="todoList" class="todo-list"></div>
+    </div>
+
+  </div>
+
+  <div id="modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3 class="modal-title">Delete this task?</h3>
+      <p class="modal-sub">This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
